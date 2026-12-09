@@ -17,7 +17,7 @@ export const EXPERIENCE: ExperienceEntry[] = [
     role: 'Lead UI Developer',
     org: 'Reset Digital',
     summary:
-      'UI Developer from 2022, Lead since 2025. In practice I work across the stack: product UI for the ad platform and Analyzer, the shared component library, multi-tenant authorization, and the security hardening before the first outside client. I lead one engineer: I review their pull requests and we have regular one-on-ones.',
+      'UI Developer from 2022, Lead since 2025. In practice I work across the stack: product UI for the ad platform and Analyzer, the shared component library, the campaign reporting pipeline, multi-tenant authorization, and the security hardening before the first outside client. I lead one engineer: I review their pull requests and we have regular one-on-ones.',
     kind: 'work',
   },
   {

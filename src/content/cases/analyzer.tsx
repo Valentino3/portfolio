@@ -23,8 +23,8 @@ export const analyzer: CaseStudy = {
   slug: 'analyzer',
   dek: 'An AI service that scores websites by the emotions their pages evoke, so ads can be placed where the mood fits. I’m its main contributor.',
   meta: [
-    'Authentication, access model, LLM evaluation, client UI.',
-    'React 19, Vite, MUI, oidc-client-ts, Python API, MySQL, Keycloak, Nginx, Docker Compose. Private codebase. Screens are Reset GUI components in Storybook, with mock data.',
+    'Authentication, access model, LLM evaluation, campaign reporting pipeline, client UI.',
+    'React 19, Vite, MUI, oidc-client-ts, Python API (FastAPI, SQLAlchemy), MySQL, Keycloak, Nginx, Docker Compose. Private codebase. Screens are Reset GUI components in Storybook, with mock data.',
   ],
   hero: {
     image: projectSummary('analyzer').image,
@@ -63,7 +63,8 @@ export const analyzer: CaseStudy = {
       body: (
         <p>
           I’m the main contributor, and I did all of the authentication work. I designed the access model, ran the
-          rollout, and designed and ran the scoring study.
+          rollout, and designed and ran the scoring study. I also built the reporting pipeline that loads campaign
+          reports and ties their results to the emotion scores.
         </p>
       ),
     },
@@ -90,6 +91,57 @@ export const analyzer: CaseStudy = {
       ),
     },
     {
+      id: 'reporting',
+      title: 'Campaign reports and emotions',
+      body: (
+        <>
+          <p>
+            Analyzer says which sites suit a campaign emotionally; campaign reports say how the ads did on those sites.
+            I built the pipeline that brings the two together.
+          </p>
+          <p>
+            Reports arrive as CSV or XLSX files, one row per campaign, creative, domain and day: millions of rows a
+            month for each campaign concept.
+          </p>
+          <ul>
+            <li>
+              The parser detects the delimiter, maps header aliases, reads decimals in either locale and counts written
+              in scientific notation, and accepts several date formats. A row with no creative or date is skipped with
+              a warning instead of failing the file.
+            </li>
+            <li>
+              The client’s creative IDs are resolved to internal ones on load, and the campaign comes from the concept
+              the file is uploaded to. A creative ID that doesn’t resolve is still stored, and the upload names it.
+            </li>
+            <li>Rows are inserted a thousand at a time, and a file commits all its rows or none.</li>
+          </ul>
+          <Diagram
+            label="Diagram: a CSV or XLSX report is parsed and validated, its creative IDs resolved to internal ones, and its rows stored without duplicates in MySQL; an analytics service joins those rows with each site’s emotion scores and feeds DSP2’s charts of CTR by emotion and uplift by creative."
+            rows={[
+              [
+                { l1: 'Report file', l2: 'CSV or XLSX' },
+                { l1: 'Parser', l2: 'clean + validate' },
+                { l1: 'ID resolution', l2: 'creative IDs' },
+                { l1: 'MySQL', l2: 'one row per key', dark: true },
+              ],
+              [
+                { l1: 'MySQL' },
+                { l1: 'Analytics service', l2: 'joins emotion scores', dark: true },
+                { l1: 'DSP2 charts', l2: 'CTR by emotion, uplift by creative' },
+              ],
+            ]}
+          />
+          <p>
+            A service I wrote joins those rows with each site’s emotion scores. Per emotion it returns impressions,
+            clicks, CTR and how many impressions landed on emotionally aligned sites, and per creative the CTR uplift.
+            DSP2’s analytics charts read from it, behind the same ownership checks as the rest of DSP2’s API. I also
+            analyzed the reports by hand, to see which emotions went with better campaign results; those figures are
+            also internal to Reset Digital.
+          </p>
+        </>
+      ),
+    },
+    {
       id: 'decisions',
       title: 'Decisions',
       body: (
@@ -108,6 +160,14 @@ export const analyzer: CaseStudy = {
               byte. If the prompt differs even in whitespace, every comparison is suspect.
             </p>
             <Result>Production stayed untouched while it was measured.</Result>
+          </Decision>
+          <Decision title="A row key, so a re-upload overwrites">
+            <p>
+              A report can be uploaded again, corrected or extended. Each row’s key is a hash of its campaign,
+              creative, date and domain, trimmed and lowercased, with a unique index on it. Existing duplicates were
+              cleaned once, keeping the newest.
+            </p>
+            <Result>A re-upload updates rows in place and touches only the columns the file carries.</Result>
           </Decision>
         </Decisions>
       ),
@@ -160,6 +220,6 @@ export const analyzer: CaseStudy = {
   ],
   seo: {
     description:
-      'Reset Digital’s AI site-scoring service: an authentication rollout and a study of its LLM scores.',
+      'Reset Digital’s AI site-scoring service: an authentication rollout, a study of its LLM scores, and a pipeline that ties campaign reports to them.',
   },
 };

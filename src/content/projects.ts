@@ -63,7 +63,7 @@ export const ALL_PROJECTS: ProjectSummary[] = [
     context: 'Reset Digital',
     years: '2025 – now',
     description:
-      'AI service that scores websites by the emotions their pages evoke, so ads can be placed where the mood fits. Added login and ran a 500-website study of how reliable the scores are.',
+      'AI service that scores websites by the emotions their pages evoke, so ads can be placed where the mood fits. Added login and campaign reporting; ran a 500-site score study.',
     role: 'Main contributor',
     stack: ['React', 'Python', 'Keycloak'],
     image: {
