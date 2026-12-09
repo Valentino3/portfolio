@@ -131,6 +131,10 @@ export const dsp2: CaseStudy = {
             Analyzer. I designed and built the screens in this case.
           </p>
           <p>
+            On data, I wrote the scoring that rates how well each site fits a creative emotionally. I also wrote the
+            analytics routes that serve campaign results by emotion, fed by the reporting pipeline in Analyzer.
+          </p>
+          <p>
             On security, I led the hardening. I wrote the security review and the two-batch rollout
             plan. I split the code review into five areas by risk and assigned a reviewer to each; I took login and
             report scoping. I designed the authorization layer.

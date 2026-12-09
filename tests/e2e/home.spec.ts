@@ -168,7 +168,7 @@ test('has one h1 and an h2 for every section, with the header anchors present', 
 test('stack, open source, experience and contact carry the owner’s copy', async ({ page }) => {
   await page.goto('/');
   const stack = page.getByRole('region', { name: 'Stack' });
-  await expect(stack.locator('li b')).toHaveText(['Frontend', 'Backend', 'Data & auth', 'Quality & ops']);
+  await expect(stack.locator('li b')).toHaveText(['Frontend', 'Backend', 'Data', 'Quality & ops']);
   await expect(stack).toContainText('TypeScript, React, Next.js, Tailwind, MUI, shadcn/Radix');
   // No label-over-value grid on the home.
   await expect(page.locator('main dl')).toHaveCount(0);
